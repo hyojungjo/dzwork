@@ -1,0 +1,3631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>디지털존 2027 개선 과제 통합 WBS 및 정의서 포털</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --primary-light: #eff6ff;
+      --accent: #ec4899;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border: #e2e8f0;
+      --p1-bg: #fee2e2; --p1-text: #b91c1c;
+      --p2-bg: #e0e7ff; --p2-text: #3730a3;
+      --p3-bg: #fef3c7; --p3-text: #b45309;
+      --budget-bg: #dcfce7; --budget-text: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 20px 60px;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      max-width: 1380px;
+      margin: 0 auto 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .nav-brand span.accent { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-home {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-nav-home:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-print {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 32px 40px;
+    }
+
+    .doc-header .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #93c5fd;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .doc-header .brand span.accent { color: #f472b6; }
+
+    .doc-header h1 {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .doc-header p.desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      white-space: nowrap;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge-p1 { background: var(--p1-bg); color: var(--p1-text); }
+    .badge-p2 { background: var(--p2-bg); color: var(--p2-text); }
+    .badge-p3 { background: var(--p3-bg); color: var(--p3-text); }
+    .badge-budget { background: var(--budget-bg); color: var(--budget-text); }
+    .badge-status { background: #e0f2fe; color: #0369a1; }
+
+    /* Doc Body */
+    .doc-body { padding: 32px 36px; }
+
+    /* Control & Legend Top Bar */
+    .top-control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-expand-all {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-expand-all:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    /* Legend in Top Bar */
+    .legend-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .guide-notice {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* WBS Table & Gantt */
+    .wbs-wrap {
+      overflow: auto;
+      max-height: 74vh;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+      background: #ffffff;
+    }
+
+    table.wbs-table {
+      width: max-content;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
+    }
+
+    table.wbs-table th {
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    table.wbs-table th:last-child { border-right: none; }
+
+    table.wbs-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      color: var(--text-sub);
+      vertical-align: middle;
+      background: #ffffff;
+    }
+
+    table.wbs-table td:last-child { border-right: none; }
+
+    /* 좌측 고정 컬럼 (추진구분 68px + 과제명 265px + 완료목표 74px + 규모 46px + 주요내용 285px) */
+    table.wbs-table .sticky-col-1 { position: sticky; left: 0px; z-index: 10; width: 68px; min-width: 68px; max-width: 68px; }
+    table.wbs-table .sticky-col-2 { position: sticky; left: 68px; z-index: 10; width: 265px; min-width: 265px; max-width: 265px; }
+    table.wbs-table .sticky-col-3 { position: sticky; left: 333px; z-index: 10; width: 74px; min-width: 74px; max-width: 74px; }
+    table.wbs-table .sticky-col-4 { position: sticky; left: 407px; z-index: 10; width: 46px; min-width: 46px; max-width: 46px; }
+    table.wbs-table .sticky-col-5 {
+      position: sticky;
+      left: 453px;
+      z-index: 10;
+      width: 285px;
+      min-width: 285px;
+      max-width: 285px;
+      box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.10);
+    }
+
+    /* 좌측 고정 컬럼의 헤더 교차 영역은 최상단 z-index 부여 */
+    table.wbs-table th.sticky-col-1,
+    table.wbs-table th.sticky-col-2,
+    table.wbs-table th.sticky-col-3,
+    table.wbs-table th.sticky-col-4,
+    table.wbs-table th.sticky-col-5 {
+      z-index: 35;
+      background: #f1f5f9;
+    }
+
+    .th-sort-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 2px 4px;
+      border-radius: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .th-sort-btn:hover {
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+
+    .sort-indicator {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 800;
+    }
+
+    .th-sort-btn.active .sort-indicator {
+      color: var(--primary);
+    }
+
+    /* Master Summary Row */
+    tr.master-row {
+      background: #ffffff;
+      transition: background 0.15s;
+    }
+
+    tr.master-row:hover td {
+      background: #f8fafc;
+    }
+
+    /* Sub-task Rows */
+    tr.sub-row {
+      background: #fcfdff;
+    }
+
+    tr.sub-row.collapsed {
+      display: none;
+    }
+
+    .project-cell-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toggle-sub-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .toggle-sub-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .toggle-sub-placeholder {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .wbs-editable-cell {
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.12s;
+    }
+    .wbs-editable-cell:hover {
+      background: #f1f5f9 !important;
+    }
+    .wbs-inline-select {
+      width: 100%;
+      padding: 3px 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 5px;
+      outline: none;
+    }
+    .wbs-inline-input {
+      width: 100%;
+      padding: 3px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 5px;
+      outline: none;
+    }
+    .wbs-task-name-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.38;
+      cursor: pointer;
+      flex-grow: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border: 1px dashed transparent;
+      word-break: keep-all;
+    }
+    .wbs-task-name-text:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn-wbs-detail-link {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: all 0.12s;
+    }
+    .btn-wbs-detail-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Gantt Cells (월 단위 13컬럼) */
+    td.gantt-clickable {
+      cursor: pointer;
+    }
+    td.gantt-clickable:hover {
+      background: #eff6ff !important;
+    }
+    td.gantt-locked {
+      background: #fafafa;
+      cursor: not-allowed;
+    }
+    td.gantt-anchor {
+      background: #dbeafe !important;
+      outline: 1.5px solid #2563eb;
+    }
+
+    td.gantt-cell {
+      padding: 5px 3px;
+      width: 46px;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    td.month-end, th.month-end {
+      border-right: 1px solid #cbd5e1 !important;
+    }
+
+    .gantt-bar {
+      height: 15px;
+      border-radius: 3px;
+      width: 100%;
+      display: block;
+    }
+
+    .gantt-bar.master-summary {
+      height: 12px;
+      opacity: 0.85;
+    }
+
+    .bar-plan { background: #93c5fd; }
+    .bar-dev { background: #2563eb; }
+    .bar-qa { background: #f59e0b; }
+    .bar-launch { background: #10b981; }
+    .bar-total { background: #334155; }
+
+    /* One-Pager Detail Styles */
+    .back-bar {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-back {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    section { margin-bottom: 36px; }
+    section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      margin-bottom: 18px;
+    }
+
+    .section-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .two-col, .three-col { grid-template-columns: 1fr; }
+      .doc-header, .doc-body { padding: 24px; }
+    }
+
+    .info-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .info-card.highlight {
+      background: var(--primary-light);
+      border-color: #bfdbfe;
+    }
+
+    .info-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-inline-mockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-inline-mockup span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .card-inline-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini-mockup {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-mini-mockup:hover {
+      background: #1e40af;
+    }
+
+    .btn-mini-mockup.sub {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    .btn-mini-mockup.sub:hover {
+      background: #dbeafe;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    ul.sub-list {
+      list-style: none;
+      margin-top: 6px;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    ul.sub-list li {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      padding-left: 12px;
+    }
+
+    ul.sub-list li::before {
+      content: "-";
+      color: var(--text-sub);
+    }
+
+    /* Visual Architecture & Compare Table */
+    .arch-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .arch-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1.4fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .arch-flow { grid-template-columns: 1fr; }
+      .arch-arrow { transform: rotate(90deg); text-align: center; }
+    }
+
+    .arch-col {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .arch-col.hub {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .arch-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .arch-col.hub h4 { color: #93c5fd; }
+
+    .arch-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .arch-col.hub .arch-pill {
+      background: #334155;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .arch-pill:last-child { margin-bottom: 0; }
+    .arch-arrow { font-size: 18px; font-weight: 700; color: var(--primary); }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    table.compare-table th {
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.compare-table th.tobe-col {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    table.compare-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      color: var(--text-sub);
+      vertical-align: top;
+    }
+
+    table.compare-table td.tobe-cell {
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
+    table.compare-table tr:last-child td { border-bottom: none; }
+
+    .callout {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+
+    .callout-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .callout ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+
+    .callout li { margin-bottom: 4px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    table.detail-table th {
+      background: var(--bg);
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.detail-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-sub);
+      vertical-align: top;
+    }
+
+    table.detail-table tr:last-child td { border-bottom: none; }
+    table.detail-table td strong { color: var(--text-main); }
+
+    .schedule-notice {
+      font-size: 13px;
+      color: var(--text-sub);
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .meeting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meeting-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      transition: background 0.15s;
+    }
+
+    .meeting-item:hover {
+      background: #f1f5f9;
+    }
+
+    .meeting-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .meeting-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meeting-toggle-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .meeting-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .meeting-body.collapsed {
+      display: none;
+    }
+
+    .meeting-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .meeting-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    /* Action Item Tracker & Milestone Table */
+    .milestone-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .progress-bar-wrap {
+      width: 120px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #10b981;
+      transition: width 0.2s ease;
+    }
+
+    .tracker-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-tracker {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-tracker:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .btn-tracker.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .step-cell {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-main) !important;
+      border-right: 1px solid var(--border);
+    }
+
+    .id-cell {
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary) !important;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-top: 6px;
+    }
+
+    .status-wait { background: #f1f5f9; color: #64748b; }
+    .status-ing { background: #dbeafe; color: #1d4ed8; }
+    .status-done { background: #dcfce7; color: #15803d; }
+
+    .checklist-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: background 0.12s;
+      user-select: none;
+    }
+
+    .checklist-item:hover {
+      background: #f1f5f9;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .sync-badge.connected {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px 28px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      border: 1px solid var(--border);
+    }
+
+    .modal-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .date-editable {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-height: 24px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px dashed transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text-sub);
+      font-weight: 400;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .date-editable:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .date-editable.empty {
+      border-color: #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .date-editable.empty:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    .btn-header-wbs {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-header-wbs:hover {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .date-single-input {
+      width: 100%;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 4px;
+      text-align: center;
+      line-height: 1.4;
+      outline: none;
+    }
+
+    /* Aligned Subtask Rows (Checklist + Owner + Date 1:1 line alignment) */
+    .aligned-subtask-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .aligned-subtask-row {
+      display: grid;
+      grid-template-columns: 35fr 14fr 12fr;
+      align-items: center;
+      gap: 12px;
+      padding: 3px 4px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+    .aligned-subtask-row:hover {
+      background: #f1f5f9;
+    }
+    .aligned-subtask-row.checked .checklist-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .aligned-col-task {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .aligned-subtask-row:hover .chk-actions {
+      opacity: 1;
+    }
+    .aligned-col-owner {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      cursor: pointer;
+    }
+    .aligned-col-date {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .inline-compact-input {
+      width: 100%;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 4px;
+      line-height: 1.4;
+      outline: none;
+    }
+
+    .compact-inline-pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-sub);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px dashed transparent;
+      line-height: 1.45;
+      white-space: nowrap;
+      transition: all 0.12s;
+    }
+    .aligned-col-owner:hover .compact-inline-pill,
+    .aligned-col-date:hover .compact-inline-pill {
+      background: #ffffff;
+      border-color: #94a3b8;
+      color: var(--text-main);
+    }
+
+    .checklist-row-wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+
+    .checklist-row-wrap:hover {
+      background: #f1f5f9;
+    }
+
+    .checklist-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .checklist-left input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist-text {
+      font-size: 13px;
+      color: var(--text-main);
+      cursor: text;
+      word-break: keep-all;
+      flex-grow: 1;
+      min-height: 20px;
+    }
+
+    .checklist-row-wrap.checked .checklist-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .checklist-inline-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 5px;
+      padding: 2px 6px;
+      outline: none;
+    }
+
+    .btn-del-check {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1.4;
+      opacity: 0;
+      transition: opacity 0.12s, color 0.12s;
+    }
+
+    .checklist-row-wrap:hover .btn-del-check {
+      opacity: 1;
+    }
+
+    .btn-del-check:hover {
+      color: #dc2626;
+    }
+
+    .header-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-cell-wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-add-subtask {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.35;
+      transition: all 0.15s;
+    }
+
+    tr:hover .btn-add-subtask,
+    .btn-add-subtask:focus {
+      opacity: 1;
+    }
+
+    .btn-add-subtask:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .owner-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .chk-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.12s;
+      flex-shrink: 0;
+    }
+
+    .checklist-row-wrap:hover .chk-actions {
+      opacity: 1;
+    }
+
+    .btn-chk-mini {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 4px;
+      line-height: 1.3;
+    }
+
+    .btn-chk-mini:hover {
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+
+    .btn-chk-mini.del:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .meeting-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-meeting-edit {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-meeting-edit:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .meeting-edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meeting-edit-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .meeting-edit-grid { grid-template-columns: 1fr; }
+    }
+
+    .meeting-input, .meeting-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 7px 10px;
+      outline: none;
+    }
+
+    .meeting-input:focus, .meeting-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .meeting-textarea {
+      min-height: 110px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .meeting-edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .meeting-content-pre {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      font-family: inherit;
+    }
+
+    .owner-editable {
+      display: inline-block;
+      width: 100%;
+      min-height: 26px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px dashed transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text-sub);
+    }
+
+    .owner-editable:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: var(--text-main);
+    }
+
+    .owner-input-inline {
+      width: 100%;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 4px;
+      line-height: 1.4;
+      outline: none;
+    }
+
+    /* Network Split Visual Diagram (imp-07) — Exact Visual Diagram Match */
+    .net-diagram-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .net-top-banner {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 22px;
+      text-align: center;
+    }
+    .net-top-banner h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .net-top-banner p {
+      font-size: 13px;
+      color: #93c5fd;
+    }
+    .net-source-hub {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      background: #eff6ff;
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      padding: 13px 22px;
+      text-align: center;
+    }
+    .net-source-hub strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 3px;
+    }
+    .net-source-hub span {
+      font-size: 13px;
+      color: #334155;
+      font-weight: 500;
+    }
+    .net-svg-arrows {
+      width: 100%;
+      height: 32px;
+      display: block;
+      margin: -4px 0;
+    }
+    .net-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px) {
+      .net-split-grid { grid-template-columns: 1fr; }
+      .net-svg-arrows { display: none; }
+    }
+    .net-zone-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .net-zone-card.vdi { border-color: #1e3a8a; }
+    .net-zone-card.ext { border-color: #0d9488; }
+    .net-zone-header {
+      padding: 12px 18px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .net-zone-card.vdi .net-zone-header { background: #1e3a8a; }
+    .net-zone-card.ext .net-zone-header { background: #0d9488; }
+    .net-zone-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ui-preview-box {
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .net-zone-card.vdi .ui-preview-box {
+      background: #f8fbff;
+      border: 1.5px solid #93c5fd;
+    }
+    .net-zone-card.ext .ui-preview-box {
+      background: #f0fdfa;
+      border: 1.5px solid #5eeAD4;
+    }
+    .ui-preview-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .net-zone-card.vdi .ui-preview-label { color: #1e3a8a; }
+    .net-zone-card.ext .ui-preview-label { color: #0f766e; }
+    .ui-chip-allow {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .ui-chip-block {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .ui-mock-row {
+      background: #ffffff;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ui-mock-data {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ui-mock-actions {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .net-zone-card.vdi .ui-mock-actions { color: #1d4ed8; }
+    .net-zone-card.ext .ui-mock-actions { color: #b91c1c; }
+    .net-func-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 14px;
+    }
+    .net-func-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .net-func-card-desc {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .net-review-banner {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .net-review-banner h5 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .net-review-banner ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .phase-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .phase-compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .phase-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .phase-card.highlight {
+      background: #f8fbff;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.08);
+    }
+
+    .phase-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .phase-card.highlight .phase-tag {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .phase-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .phase-kv-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .phase-kv-label {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 5px;
+      text-align: center;
+      height: fit-content;
+      font-size: 12px;
+    }
+
+    .phase-kv-val {
+      color: var(--text-main);
+    }
+
+    .mockup-preview-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border: 2px solid #2563eb;
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+
+    .mockup-preview-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .mockup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: #facc15;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .mockup-preview-info h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .mockup-preview-info p {
+      font-size: 13.5px;
+      color: #dbeafe;
+      line-height: 1.55;
+    }
+
+    .mockup-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-mockup-open {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-mockup-open:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .btn-mockup-open.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: none;
+    }
+
+    .btn-mockup-open.secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .mockup-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+    }
+
+    .mockup-modal-backdrop.open {
+      display: flex;
+    }
+
+    .mockup-modal-window {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1280px;
+      height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .mockup-modal-bar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mockup-modal-bar span {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .mockup-iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #ffffff;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .top-nav, .back-bar, .top-control-bar, .guide-notice { display: none !important; }
+      .container { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIEW 1: 통합 WBS 대시보드 -->
+  <div id="view-wbs" class="container">
+    <header class="doc-header" style="padding: 24px 32px;">
+      <div class="brand">DIGITAL<span class="accent">ZONE</span> · 2027 로드맵</div>
+      <h1 style="margin-bottom: 12px;">디지털존 2027 개선 과제 통합 WBS 및 상세 일정</h1>
+      <div class="badge-group" id="summaryBadges">
+        <!-- JS에서 동적 카운팅 렌더링 -->
+      </div>
+    </header>
+
+    <div class="doc-body" style="padding: 20px 24px;">
+      <div class="top-control-bar" style="padding: 10px 14px; margin-bottom: 12px;">
+        <div class="filter-group" id="filterGroup">
+          <!-- JS에서 동적 카운팅 렌더링 -->
+        </div>
+
+      </div>
+
+      <div class="wbs-wrap">
+        <table class="wbs-table" id="wbsTable">
+          <thead id="wbsThead"></thead>
+          <tbody id="wbsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: 개별 과제 정의서 랜딩 영역 -->
+  <div id="view-detail" class="container hidden"></div>
+
+
+
+  <!-- 분리된 과제 데이터 파일 로드 -->
+  <script src="tasks_data.js"></script>
+
+  <!-- UI 렌더링 엔진 (고정 로직) -->
+  <script>
+    function initSummaryCounts() {
+      const tasks = getMergedWbsTasks();
+      const q264Count = tasks.filter(t => t.targetQuarter === '2026 4Q').length;
+      const q271Count = tasks.filter(t => t.targetQuarter === '2027 1Q').length;
+      const q272Count = tasks.filter(t => t.targetQuarter === '2027 2Q').length;
+      const q27h2Count = tasks.filter(t => t.targetQuarter === '2027 3Q' || t.targetQuarter === '2027 4Q').length;
+      const totalCount = tasks.length;
+
+      document.getElementById('summaryBadges').innerHTML = `
+        <span class="badge badge-p1">2026 4Q 목표 (${q264Count}건)</span>
+        <span class="badge badge-p2">2027 1Q 목표 (${q271Count}건)</span>
+        <span class="badge badge-p3">2027 2Q 목표 (${q272Count}건)</span>
+        <span class="badge badge-status">2027 하반기 목표 (${q27h2Count}건)</span>
+      `;
+
+      document.getElementById('filterGroup').innerHTML = `
+        <span class="filter-label">완료목표:</span>
+        <button class="filter-btn ${currentQuarterFilter==='ALL'?'active':''}" onclick="filterWbs('ALL', this)">전체 (${totalCount})</button>
+        <button class="filter-btn ${currentQuarterFilter==='2026 4Q'?'active':''}" onclick="filterWbs('2026 4Q', this)">26.4Q (${q264Count})</button>
+        <button class="filter-btn ${currentQuarterFilter==='2027 1Q'?'active':''}" onclick="filterWbs('2027 1Q', this)">27.1Q (${q271Count})</button>
+        <button class="filter-btn ${currentQuarterFilter==='2027 2Q'?'active':''}" onclick="filterWbs('2027 2Q', this)">27.2Q (${q272Count})</button>
+        <button class="filter-btn ${currentQuarterFilter==='2027 H2'?'active':''}" onclick="filterWbs('2027 H2', this)">27.하반기 (${q27h2Count})</button>
+      `;
+    }
+
+    let currentSortKey = null;
+    let currentSortDir = 'asc'; // 'asc' | 'desc'
+    let currentQuarterFilter = 'ALL';
+
+    function toggleSort(key) {
+      if (currentSortKey === key) {
+        if (currentSortDir === 'asc') {
+          currentSortDir = 'desc';
+        } else {
+          currentSortKey = null;
+          currentSortDir = 'asc';
+        }
+      } else {
+        currentSortKey = key;
+        currentSortDir = 'asc';
+      }
+      renderWbsTable();
+    }
+
+    function getSortIndicator(key) {
+      if (currentSortKey !== key) return '<span class="sort-indicator">⇅</span>';
+      return currentSortDir === 'asc'
+        ? '<span class="sort-indicator">▲</span>'
+        : '<span class="sort-indicator">▼</span>';
+    }
+
+    function getSortedTasks(list) {
+      if (!currentSortKey) return list;
+      const scaleRank = { '소': 1, '중': 2, '대': 3 };
+      const trackRank = { '프로젝트': 1, '운영개발': 2 };
+
+      return [...list].sort((a, b) => {
+        let cmp = 0;
+        if (currentSortKey === 'trackType') {
+          const va = trackRank[a.trackType] || 9;
+          const vb = trackRank[b.trackType] || 9;
+          cmp = va - vb || a.name.localeCompare(b.name, 'ko');
+        } else if (currentSortKey === 'name') {
+          cmp = a.name.localeCompare(b.name, 'ko');
+        } else if (currentSortKey === 'targetQuarter') {
+          cmp = (a.targetQuarter || '').localeCompare(b.targetQuarter || '');
+        } else if (currentSortKey === 'scale') {
+          const sa = scaleRank[a.scale] || 0;
+          const sb = scaleRank[b.scale] || 0;
+          cmp = sa - sb;
+        } else if (currentSortKey === 'summary') {
+          cmp = (a.summary || '').localeCompare(b.summary || '', 'ko');
+        }
+        return currentSortDir === 'asc' ? cmp : -cmp;
+      });
+    }
+
+    function renderWbsTable() {
+      const thead = document.getElementById('wbsThead');
+      const tbody = document.getElementById('wbsTbody');
+
+      let monthHeaders = monthsList.map((m, idx) => {
+        const isQuarterEnd = (idx === 0 || idx === 3 || idx === 6 || idx === 9 || idx === 12) ? 'month-end' : '';
+        return `<th class="${isQuarterEnd}" style="width:46px; min-width:46px;">${m}</th>`;
+      }).join('');
+
+      thead.innerHTML = `
+        <tr class="header-row-1">
+          <th class="sticky-col-1">
+            <button type="button" class="th-sort-btn ${currentSortKey==='trackType'?'active':''}" onclick="toggleSort('trackType')">추진구분 ${getSortIndicator('trackType')}</button>
+          </th>
+          <th class="sticky-col-2">
+            <button type="button" class="th-sort-btn ${currentSortKey==='name'?'active':''}" onclick="toggleSort('name')">과제명 ${getSortIndicator('name')}</button>
+          </th>
+          <th class="sticky-col-3">
+            <button type="button" class="th-sort-btn ${currentSortKey==='targetQuarter'?'active':''}" onclick="toggleSort('targetQuarter')">완료목표 ${getSortIndicator('targetQuarter')}</button>
+          </th>
+          <th class="sticky-col-4">
+            <button type="button" class="th-sort-btn ${currentSortKey==='scale'?'active':''}" onclick="toggleSort('scale')">규모 ${getSortIndicator('scale')}</button>
+          </th>
+          <th class="sticky-col-5 month-end">
+            <button type="button" class="th-sort-btn ${currentSortKey==='summary'?'active':''}" onclick="toggleSort('summary')">주요 내용 ${getSortIndicator('summary')}</button>
+          </th>
+          ${monthHeaders}
+        </tr>
+      `;
+
+      const sortedList = getSortedTasks(getMergedWbsTasks());
+      let rowsHtml = '';
+      sortedList.forEach(task => {
+        const qVal = task.targetQuarter || '-';
+        const matchQuarter = (currentQuarterFilter === 'ALL')
+          || (currentQuarterFilter === '2027 H2' && (qVal === '2027 3Q' || qVal === '2027 4Q'))
+          || (qVal === currentQuarterFilter);
+        const hiddenCls = matchQuarter ? '' : 'hidden';
+
+        const trkVal = task.trackType || '운영개발';
+        const trkColor = trkVal.includes('프로젝트') ? '#b45309' : '#15803d';
+        const qColor = (qVal === '2026 4Q' || qVal === '2027 1Q') ? '#b91c1c' : (qVal === '2027 2Q' ? '#3730a3' : '#475569');
+
+        const mRange = getTaskMonthRange(task);
+        const [, qMax] = getQuarterMonthBounds(qVal);
+        const isSelectingThis = (ganttSelectState && ganttSelectState.taskId === task.id);
+
+        let masterCells = '';
+        for (let mIdx = 0; mIdx < monthsList.length; mIdx++) {
+          const isQuarterEnd = (mIdx === 0 || mIdx === 3 || mIdx === 6 || mIdx === 9 || mIdx === 12) ? 'month-end' : '';
+          const inRange = (mIdx >= mRange[0] && mIdx <= mRange[1]);
+          const isAllowed = (mIdx <= qMax);
+          const isStartAnchor = isSelectingThis && ganttSelectState.startSlot === mIdx;
+          if (isAllowed) {
+            masterCells += `<td class="gantt-cell gantt-clickable ${isQuarterEnd} ${isStartAnchor ? 'gantt-anchor' : ''}" onclick="handleGanttCellClick('${task.id}', ${mIdx})" title="${monthsList[mIdx]} (클릭하여 시작/종료 월 조정 · 완료목표 ${qVal} 이내)">${inRange ? '<span class="gantt-bar master-summary bar-total"></span>' : ''}</td>`;
+          } else {
+            masterCells += `<td class="gantt-cell gantt-locked ${isQuarterEnd}" title="완료목표(${qVal}) 이후 기간은 선택 불가">${inRange ? '<span class="gantt-bar master-summary bar-total" style="opacity:0.35;"></span>' : ''}</td>`;
+          }
+        }
+
+        rowsHtml += `
+          <tr class="master-row ${hiddenCls}" data-quarter="${qVal}" data-group="${task.id}">
+            <td class="sticky-col-1 wbs-editable-cell" id="wbs-track-${task.id}" onclick="startEditWbsSelect('${task.id}', 'trackType')" style="text-align:center; font-weight:700; color:${trkColor}; white-space:nowrap;" title="클릭하여 추진구분 변경">${trkVal}</td>
+            <td class="sticky-col-2" id="wbs-name-${task.id}">
+              <div class="project-cell-wrap">
+                <span class="wbs-task-name-text" onclick="startEditWbsText('${task.id}', 'name')" title="클릭하여 과제명 수정">${escapeHtmlAttr(task.name)}</span>
+                <button type="button" class="btn-wbs-detail-link" onclick="event.stopPropagation(); showView('${task.id}')" title="상세 정의서 열기">상세</button>
+              </div>
+            </td>
+            <td class="sticky-col-3 wbs-editable-cell" id="wbs-quarter-${task.id}" onclick="startEditWbsSelect('${task.id}', 'targetQuarter')" style="text-align:center; font-weight:700; color:${qColor}; white-space:nowrap;" title="클릭하여 완료목표 변경">${qVal}</td>
+            <td class="sticky-col-4 wbs-editable-cell" id="wbs-scale-${task.id}" onclick="startEditWbsSelect('${task.id}', 'scale')" style="text-align:center; font-weight:700; color:#334155;" title="클릭하여 규모 변경">${task.scale || '-'}</td>
+            <td class="sticky-col-5 month-end wbs-editable-cell" id="wbs-summary-${task.id}" onclick="startEditWbsText('${task.id}', 'summary')" style="font-size:12.5px; color:#334155; line-height:1.45; word-break:keep-all;" title="클릭하여 주요 내용 수정">${escapeHtmlAttr(task.summary || '')}</td>
+            ${masterCells}
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function toggleSubRows(taskId) {
+      const subRows = document.querySelectorAll(`tr.sub-row[data-parent="${taskId}"]`);
+      const btn = document.getElementById(`toggle-btn-${taskId}`);
+      if (!subRows.length) return;
+
+      const isCurrentlyCollapsed = subRows[0].classList.contains('collapsed');
+      subRows.forEach(row => {
+        if (isCurrentlyCollapsed) {
+          row.classList.remove('collapsed');
+        } else {
+          row.classList.add('collapsed');
+        }
+      });
+      btn.textContent = isCurrentlyCollapsed ? '−' : '+';
+    }
+
+    let allExpanded = false;
+    function toggleAllSubRows() {
+      allExpanded = !allExpanded;
+      wbsTasks.forEach(task => {
+        const masterRow = document.querySelector(`tr.master-row[data-group="${task.id}"]`);
+        if (masterRow && masterRow.classList.contains('hidden')) return;
+
+        const subRows = document.querySelectorAll(`tr.sub-row[data-parent="${task.id}"]`);
+        const btn = document.getElementById(`toggle-btn-${task.id}`);
+        subRows.forEach(row => {
+          if (allExpanded) {
+            row.classList.remove('collapsed');
+          } else {
+            row.classList.add('collapsed');
+          }
+        });
+        if (btn) btn.textContent = allExpanded ? '−' : '+';
+      });
+
+      const expandBtn = document.getElementById('btnExpandAll');
+      expandBtn.textContent = allExpanded ? '➖ 세부 작업 전체 접기' : '➕ 세부 작업 전체 펼치기';
+    }
+
+    function filterWbs(quarterKey, btn) {
+      currentQuarterFilter = quarterKey;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWbsTable();
+    }
+
+    function goBackToWbs() {
+      if (window.history.state && window.history.state.view && window.history.state.view !== 'wbs') {
+        window.history.back();
+      } else {
+        showView('wbs', false, true);
+      }
+    }
+
+    window.addEventListener('popstate', function(event) {
+      const targetView = (event.state && event.state.view) ? event.state.view : 'wbs';
+      showView(targetView, false, true);
+    });
+
+    function showView(viewId, preserveScroll = false, skipHistory = false) {
+      currentActiveViewId = viewId;
+      if (!skipHistory) {
+        const currentStateView = window.history.state ? window.history.state.view : 'wbs';
+        if (currentStateView !== viewId) {
+          window.history.pushState({ view: viewId }, '', viewId === 'wbs' ? '#wbs' : `#${viewId}`);
+        }
+      }
+
+      const wbsView = document.getElementById('view-wbs');
+      const detailView = document.getElementById('view-detail');
+
+      if (viewId === 'wbs') {
+        wbsView.classList.remove('hidden');
+        detailView.classList.add('hidden');
+        if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const data = projectsData[viewId];
+      if (!data) return;
+
+      const wbsMeta = getMergedWbsTasks().find(t => t.id === viewId) || null;
+      const trackVal = wbsMeta ? wbsMeta.trackType : '운영개발';
+      const quarterVal = wbsMeta ? wbsMeta.targetQuarter : '-';
+      const prioBadge = (data.badges || []).find(b => String(b.text || '').includes('우선순위'));
+      const prioText = prioBadge
+        ? prioBadge.text
+        : ((quarterVal === '2026 4Q' || quarterVal === '2027 1Q') ? '우선순위: P1' : (quarterVal === '2027 2Q' ? '우선순위: P2' : '우선순위: P3'));
+      const prioCls = prioBadge
+        ? prioBadge.cls
+        : ((quarterVal === '2026 4Q' || quarterVal === '2027 1Q') ? 'badge-p1' : (quarterVal === '2027 2Q' ? 'badge-p2' : 'badge-p3'));
+
+      const fixedBadges = [
+        { text: `추진구분: ${trackVal}`, cls: 'badge-budget' },
+        { text: prioText, cls: prioCls },
+        { text: `완료목표: ${quarterVal}`, cls: 'badge-status' }
+      ];
+      const badgesHtml = fixedBadges.map(b => `<span class="badge ${b.cls}">${escapeHtmlAttr(b.text)}</span>`).join('');
+
+      if (data.isSimpleExcel) {
+        const bgHtml = (data.bgLines && data.bgLines.length > 0)
+          ? `<ul class="clean-list">${data.bgLines.map(l => `<li>${escapeHtmlAttr(l)}</li>`).join('')}</ul>`
+          : `<p style="color:var(--text-sub); font-size:14px;">엑셀 원문 내 별도 배경 기재 없음 (추후 요건 재정의 예정)</p>`;
+
+        const reqHtml = (data.reqLines && data.reqLines.length > 0)
+          ? `<ul class="clean-list">${data.reqLines.map(l => `<li>${escapeHtmlAttr(l)}</li>`).join('')}</ul>`
+          : `<p style="color:var(--text-sub); font-size:14px;">추후 세부 요청사항 정의 예정</p>`;
+
+        const refHtml = (data.refLines && data.refLines.length > 0)
+          ? `<div class="callout" style="margin-top:14px; background:#f8fafc; border-left-color:var(--primary);">
+               <div class="callout-title" style="color:var(--primary);">🔗 참고 레퍼런스</div>
+               <ul>${data.refLines.map(u => `<li>${escapeHtmlAttr(u)}</li>`).join('')}</ul>
+             </div>`
+          : '';
+
+        detailView.innerHTML = `
+          <header class="doc-header">
+            <div class="brand">${data.brand}</div>
+            <h1>${escapeHtmlAttr((wbsMeta && wbsMeta._customName) ? wbsMeta.name : data.title)}</h1>
+            <div class="header-bottom-bar">
+              <div class="badge-group">${badgesHtml}</div>
+              <button class="btn-header-wbs" onclick="goBackToWbs()">← 통합 WBS 목록</button>
+            </div>
+          </header>
+
+          <div class="doc-body">
+            <section>
+              <h2 class="section-title"><span class="section-num">1</span> 추진 배경 및 목적</h2>
+              <div class="info-card">${bgHtml}</div>
+            </section>
+
+            <section>
+              <h2 class="section-title"><span class="section-num">2</span> 요청 사항 (엑셀 원문)</h2>
+              <div class="info-card highlight">
+                ${reqHtml}
+                ${refHtml}
+              </div>
+            </section>
+
+            <section>
+              <h2 class="section-title"><span class="section-num">3</span> 추진 일정 및 검토 메모</h2>
+              <div class="schedule-notice">📅 <strong>완료 목표:</strong> ${escapeHtmlAttr(data.scheduleNotice)}</div>
+              <div class="info-card">
+                <ul class="clean-list">
+                  <li><strong>구분 / 규모 / 상태:</strong> ${escapeHtmlAttr(data.excelMeta.category)} · 규모 [${escapeHtmlAttr(data.excelMeta.scale)}] · 현재 [${escapeHtmlAttr(data.excelMeta.status)}]</li>
+                  <li><strong>진행 절차:</strong> 개발사(씨앤디팩토리) 공수·일정 회신 → 2.7 M/M 운영개발 수용 또는 별도 프로젝트 여부 확정 → 세부 요건 재정의</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        `;
+
+        wbsView.classList.add('hidden');
+        detailView.classList.remove('hidden');
+        if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const sec1Html = data.sec1.map(card => `
+        <div class="info-card ${card.highlight ? 'highlight' : ''}">
+          <h3>${card.title}</h3>
+          <ul class="clean-list">
+            ${card.items.map(it => `<li><strong>${it.bold}</strong> ${it.desc}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const sec2Html = data.sec2.map(card => `
+        <div class="info-card">
+          <h3>${card.title}</h3>
+          <p>${card.desc}</p>
+        </div>
+      `).join('');
+
+      let visualHtml = '';
+      if (data.sec3.visualType === 'network-split') {
+        const ns = data.sec3.networkSplit;
+        visualHtml = `
+          <div class="arch-box" style="padding: 20px;">
+            <div class="net-diagram-wrap">
+              <div class="net-top-banner">
+                <h4>${escapeHtmlAttr(data.sec3.visualTitle)}</h4>
+                <p>${escapeHtmlAttr(ns.bannerSub || ns.hubDesc)}</p>
+              </div>
+              <div class="net-source-hub">
+                <strong>${escapeHtmlAttr(ns.hubTitle)}</strong>
+                <span>${escapeHtmlAttr(ns.hubDesc)}</span>
+              </div>
+              <svg class="net-svg-arrows" viewBox="0 0 1000 36" preserveAspectRatio="none">
+                <defs>
+                  <marker id="arrow-vdi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+                  </marker>
+                  <marker id="arrow-ext" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+                  </marker>
+                </defs>
+                <line x1="420" y1="2" x2="250" y2="32" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#arrow-vdi)"/>
+                <line x1="580" y1="2" x2="750" y2="32" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-ext)"/>
+              </svg>
+              <div class="net-split-grid">
+                <div class="net-zone-card vdi">
+                  <div class="net-zone-header">${escapeHtmlAttr(ns.vdi.title)}</div>
+                  <div class="net-zone-body">
+                    <div class="ui-preview-box">
+                      <div class="ui-preview-label">
+                        <span>화면 예시 : 개인정보가 포함된 메뉴를 열었을 때</span>
+                        <span class="ui-chip-allow">${escapeHtmlAttr(ns.vdi.uiStatus)}</span>
+                      </div>
+                      <div class="ui-mock-row">
+                        <div class="ui-mock-data">${escapeHtmlAttr(ns.vdi.uiSample)}</div>
+                        <div class="ui-mock-actions">[마스킹 해제 가능] &nbsp; [개인정보 직접 수정 가능] &nbsp; [원본 엑셀 다운로드]</div>
+                      </div>
+                    </div>
+                    ${ns.vdi.items.map(it => `
+                      <div class="net-func-card">
+                        <div class="net-func-card-title" style="color:#1e3a8a;">${escapeHtmlAttr(it.label)}</div>
+                        <div class="net-func-card-desc">${escapeHtmlAttr(it.desc)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="net-zone-card ext">
+                  <div class="net-zone-header">${escapeHtmlAttr(ns.ext.title)}</div>
+                  <div class="net-zone-body">
+                    <div class="ui-preview-box">
+                      <div class="ui-preview-label">
+                        <span>화면 예시 : 개인정보가 포함된 메뉴를 열었을 때</span>
+                        <span class="ui-chip-block">${escapeHtmlAttr(ns.ext.uiStatus)}</span>
+                      </div>
+                      <div class="ui-mock-row">
+                        <div class="ui-mock-data">${escapeHtmlAttr(ns.ext.uiSample)}</div>
+                        <div class="ui-mock-actions">[마스킹 해제·수정·삭제 불가] &nbsp; [마스킹 엑셀 다운로드]</div>
+                      </div>
+                    </div>
+                    ${ns.ext.items.map(it => {
+                      const col = it.tagType === 'block' ? '#b91c1c' : (it.tagType === 'discuss' ? '#b45309' : '#0f766e');
+                      return `
+                        <div class="net-func-card">
+                          <div class="net-func-card-title" style="color:${col};">${escapeHtmlAttr(it.label)}</div>
+                          <div class="net-func-card-desc">${escapeHtmlAttr(it.desc)}</div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+              ${ns.reviewNotes ? `
+                <div class="net-review-banner">
+                  <h5>이후 검토 · 협의사항 (메뉴 및 허용 범위 추후 확정)</h5>
+                  <ul>${ns.reviewNotes.map(n => `<li>• ${escapeHtmlAttr(n)}</li>`).join('')}</ul>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      } else if (data.sec3.visualType === 'phases') {
+        visualHtml = `
+          <div class="arch-box">
+            <div class="arch-title">${escapeHtmlAttr(data.sec3.visualTitle)}</div>
+            <div class="phase-compare-grid">
+              ${data.sec3.phases.map(ph => `
+                <div class="phase-card ${ph.highlight ? 'highlight' : ''}">
+                  <span class="phase-tag">${escapeHtmlAttr(ph.stepTag)}</span>
+                  <h4>${escapeHtmlAttr(ph.title)}</h4>
+                  <div class="phase-kv-list">
+                    ${ph.rows.map(r => `
+                      <div class="phase-kv-row">
+                        <span class="phase-kv-label">${escapeHtmlAttr(r.label)}</span>
+                        <span class="phase-kv-val">${escapeHtmlAttr(r.value)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (data.sec3.visualType === 'compare') {
+        visualHtml = `
+          <div class="arch-box">
+            <div class="arch-title">${data.sec3.visualTitle}</div>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">구분</th>
+                  <th style="width: 41%;">AS-IS (기존 이원화 구조)</th>
+                  <th class="tobe-col" style="width: 41%;">TO-BE (단일 콘솔 통합 구조)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.sec3.compareRows.map(r => `
+                  <tr>
+                    <td><strong>${r.category}</strong></td>
+                    <td>${r.asis}</td>
+                    <td class="tobe-cell"><strong>${r.tobe}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        visualHtml = `
+          <div class="arch-box">
+            <div class="arch-title">${data.sec3.visualTitle}</div>
+            <div class="arch-flow">
+              <div class="arch-col">
+                <h4>${data.sec3.archLeft.title}</h4>
+                ${data.sec3.archLeft.pills.map(p => `<div class="arch-pill">${p}</div>`).join('')}
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-col hub">
+                <h4>${data.sec3.archCenter.title}</h4>
+                ${data.sec3.archCenter.pills.map(p => `<div class="arch-pill">${p}</div>`).join('')}
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-col">
+                <h4>${data.sec3.archRight.title}</h4>
+                ${data.sec3.archRight.pills.map(p => `<div class="arch-pill">${p}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const sec3CardsHtml = data.sec3.cards.map(card => `
+        <div class="info-card">
+          <h3>${card.title}</h3>
+          ${card.inlineMockup ? `
+            <div class="card-inline-mockup">
+              <span>1단계 UI 프로토타입</span>
+              <div class="card-inline-btns">
+                ${card.inlineMockup.buttons.map((b, idx) => `
+                  <button type="button" class="btn-mini-mockup ${idx > 0 ? 'sub' : ''}" onclick="openMockupPreview('${escapeHtmlAttr(card.inlineMockup.file)}', '${escapeHtmlAttr(b.view)}', '${escapeHtmlAttr(card.inlineMockup.title)}')">${escapeHtmlAttr(b.label)}</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <ul class="clean-list">
+            ${card.items.map(it => `
+              <li>
+                <strong>${it.bold}</strong> ${it.desc}
+                ${it.subItems ? `<ul class="sub-list">${it.subItems.map(sub => `<li>${sub}</li>`).join('')}</ul>` : ''}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const mockupHtml = (data.sec3.mockupPreviews && data.sec3.mockupPreviews.length > 0)
+        ? data.sec3.mockupPreviews.map(mp => `
+            <div class="mockup-preview-box">
+              <div class="mockup-preview-info">
+                <span class="mockup-badge">${escapeHtmlAttr(mp.badge)}</span>
+                <h4>${escapeHtmlAttr(mp.title)}</h4>
+                <p>${escapeHtmlAttr(mp.desc)}</p>
+              </div>
+              <div class="mockup-btn-group">
+                ${mp.buttons.map((b, bIdx) => `
+                  <button type="button" class="btn-mockup-open ${bIdx > 0 ? 'secondary' : ''}" onclick="openMockupPreview('${escapeHtmlAttr(mp.file)}', '${escapeHtmlAttr(b.view)}', '${escapeHtmlAttr(mp.title)}')">${escapeHtmlAttr(b.label)}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')
+        : '';
+
+      const calloutHtml = data.sec3.callout.map(c => `<li>${c}</li>`).join('');
+
+      // 체크리스트(커스텀 항목 포함) 및 목표 일정 로컬스토리지 병합
+      const savedDates = getSavedDates(viewId);
+      const savedOwners = getSavedOwners(viewId);
+      let totalChecks = 0;
+      let doneChecks = 0;
+
+      const filterOnlyUndone = window.currentUndoneFilter || false;
+      const rawMilestones = data.milestones.map((m, mIdx) => {
+        const rawTasks = getMergedTasksForRow(viewId, mIdx);
+        rawTasks.forEach(t => {
+          totalChecks++;
+          if (t.done) doneChecks++;
+        });
+        // 세부 액션아이템도 목표일정 오름차순 정렬 (원본 인덱스 origIdx 보존)
+        const tasks = rawTasks
+          .map((t, origIdx) => ({ ...t, origIdx }))
+          .sort((a, b) => {
+            const ka = parseDateSortKey(a.date || m.date);
+            const kb = parseDateSortKey(b.date || m.date);
+            return ka !== kb ? ka - kb : a.origIdx - b.origIdx;
+          });
+        const effDate = getMilestoneEffectiveDate(viewId, m, mIdx, tasks, savedDates);
+        return { ...m, mIdx, tasks, effDate };
+      });
+
+      // 동일 단계(step) 내에서는 목표일정 오름차순으로 정렬 (단계 순서는 유지)
+      const stepOrder = [];
+      rawMilestones.forEach(m => { if (!stepOrder.includes(m.step)) stepOrder.push(m.step); });
+      const sortedMilestones = [];
+      stepOrder.forEach(st => {
+        const group = rawMilestones.filter(m => m.step === st);
+        group.sort((a, b) => {
+          const ka = parseDateSortKey(a.effDate);
+          const kb = parseDateSortKey(b.effDate);
+          return ka !== kb ? ka - kb : a.mIdx - b.mIdx;
+        });
+        sortedMilestones.push(...group);
+      });
+
+      const visibleMilestones = sortedMilestones.filter(m => {
+        if (!filterOnlyUndone) return true;
+        return m.tasks.some(t => !t.done);
+      });
+
+      const stepCounts = {};
+      visibleMilestones.forEach(m => {
+        stepCounts[m.step] = (stepCounts[m.step] || 0) + 1;
+      });
+      const stepRendered = {};
+
+      const milestonesHtml = visibleMilestones.map(m => {
+        let stepTd = '';
+        if (!stepRendered[m.step]) {
+          stepRendered[m.step] = true;
+          stepTd = `<td class="step-cell" rowspan="${stepCounts[m.step]}">${m.step}</td>`;
+        }
+
+        const rowTotal = m.tasks.length;
+        const rowDone = m.tasks.filter(t => t.done).length;
+        let statusBadge = `<span class="status-pill status-wait">대기 (${rowDone}/${rowTotal})</span>`;
+        if (rowDone > 0 && rowDone < rowTotal) {
+          statusBadge = `<span class="status-pill status-ing">진행중 (${rowDone}/${rowTotal})</span>`;
+        } else if (rowTotal > 0 && rowDone === rowTotal) {
+          statusBadge = `<span class="status-pill status-done">완료 (${rowDone}/${rowTotal})</span>`;
+        }
+
+        const hasPerTaskFields = m.tasks.some(t => t.owner || t.date);
+
+        const alignedRowsHtml = `
+          <div class="aligned-subtask-list">
+            ${m.tasks.map((t) => { const tIdx = t.origIdx; return `
+              <div class="aligned-subtask-row ${t.done ? 'checked' : ''}" id="chk-row-${viewId}-${m.mIdx}-${tIdx}">
+                <div class="aligned-col-task">
+                  <div class="checklist-left">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleActionCheck('${viewId}', ${m.mIdx}, ${tIdx})" />
+                    <span class="checklist-text" onclick="startEditCheckText('${viewId}', ${m.mIdx}, ${tIdx})" title="클릭하여 내용 수정">${escapeHtmlAttr(t.text)}${t.assignee ? `<span class="owner-tag">@${escapeHtmlAttr(t.assignee)}</span>` : ''}</span>
+                  </div>
+                  <div class="chk-actions">
+                    <button class="btn-chk-mini" onclick="editCheckOwner('${viewId}', ${m.mIdx}, ${tIdx})" title="세부 담당자 멘션 지정">@</button>
+                    <button class="btn-chk-mini del" onclick="deleteActionCheck('${viewId}', ${m.mIdx}, ${tIdx})" title="항목 삭제">×</button>
+                  </div>
+                </div>
+                <div class="aligned-col-owner" id="task-owner-cell-${viewId}-${m.mIdx}-${tIdx}" onclick="startEditRowTaskTeam('${viewId}', ${m.mIdx}, ${tIdx})" title="클릭하여 담당자 수정">
+                  <span class="compact-inline-pill">${escapeHtmlAttr(t.owner || m.owner || '-')}</span>
+                </div>
+                <div class="aligned-col-date" id="task-date-cell-${viewId}-${m.mIdx}-${tIdx}" onclick="startEditRowTaskDate('${viewId}', ${m.mIdx}, ${tIdx})" title="클릭하여 목표 일정 수정">
+                  <span class="compact-inline-pill">${escapeHtmlAttr(t.date || m.date || '-')}</span>
+                </div>
+              </div>
+            `; }).join('')}
+          </div>
+        `;
+
+        const legacyChecklistHtml = `
+          <ul class="checklist-ul">
+            ${m.tasks.map((t) => { const tIdx = t.origIdx; return `
+              <li class="checklist-row-wrap ${t.done ? 'checked' : ''}" id="chk-row-${viewId}-${m.mIdx}-${tIdx}">
+                <div class="checklist-left">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleActionCheck('${viewId}', ${m.mIdx}, ${tIdx})" />
+                  <span class="checklist-text" onclick="startEditCheckText('${viewId}', ${m.mIdx}, ${tIdx})" title="클릭하여 내용 수정">${escapeHtmlAttr(t.text)}${t.assignee ? `<span class="owner-tag">@${escapeHtmlAttr(t.assignee)}</span>` : ''}</span>
+                </div>
+                <div class="chk-actions">
+                  <button class="btn-chk-mini" onclick="editCheckOwner('${viewId}', ${m.mIdx}, ${tIdx})" title="세부 담당자 지정">@</button>
+                  <button class="btn-chk-mini del" onclick="deleteActionCheck('${viewId}', ${m.mIdx}, ${tIdx})" title="항목 삭제">×</button>
+                </div>
+              </li>
+            `; }).join('')}
+          </ul>
+        `;
+
+        if (hasPerTaskFields) {
+          return `
+            <tr>
+              ${stepTd}
+              <td class="id-cell">${m.id || '-'}</td>
+              <td>
+                <div class="title-cell-wrap">
+                  <div>
+                    <strong>${m.title || m.step}</strong><br/>
+                    ${statusBadge}
+                  </div>
+                  <button class="btn-add-subtask" onclick="addActionCheck('${viewId}', ${m.mIdx})" title="세부 액션 아이템 추가">+</button>
+                </div>
+              </td>
+              <td colspan="3" style="padding: 8px 12px;">${alignedRowsHtml}</td>
+            </tr>
+          `;
+        }
+
+        return `
+          <tr>
+            ${stepTd}
+            <td class="id-cell">${m.id || '-'}</td>
+            <td>
+              <div class="title-cell-wrap">
+                <div>
+                  <strong>${m.title || m.step}</strong><br/>
+                  ${statusBadge}
+                </div>
+                <button class="btn-add-subtask" onclick="addActionCheck('${viewId}', ${m.mIdx})" title="세부 액션 아이템 추가">+</button>
+              </div>
+            </td>
+            <td>${legacyChecklistHtml}</td>
+            <td id="owner-cell-${viewId}-${m.mIdx}">
+              ${renderOwnerDisplay(viewId, m.mIdx, savedOwners.hasOwnProperty(m.mIdx) ? savedOwners[m.mIdx] : (m.owner || m.note || ''))}
+            </td>
+            <td id="date-cell-${viewId}-${m.mIdx}">
+              ${renderDateDisplay(viewId, m.mIdx, savedDates.hasOwnProperty(m.mIdx) ? savedDates[m.mIdx] : (m.date || ''))}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const progressPct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+      const mergedMeetings = getMergedMeetingsForView(viewId);
+      const meetingLogsHtml = (mergedMeetings && mergedMeetings.length > 0)
+        ? mergedMeetings.map((log, idx) => {
+            const formattedDate = formatMeetingDateDot(log.date);
+            const rawBodyText = Array.isArray(log.summary) ? log.summary.join('\n') : String(log.summary || '');
+            return `
+            <div class="meeting-item" id="meeting-card-${viewId}-${idx}">
+              <div class="meeting-header" onclick="toggleMeetingLog(${idx})">
+                <div class="meeting-header-left">
+                  <span class="meeting-toggle-icon" id="meeting-icon-${idx}">+</span>
+                  <span class="meeting-title">🗓️ ${escapeHtmlAttr(log.title)}</span>
+                </div>
+                <div class="meeting-header-right">
+                  <span class="meeting-meta">${escapeHtmlAttr(log.participants)} · ${escapeHtmlAttr(formattedDate)}</span>
+                  <button class="btn-meeting-edit" onclick="event.stopPropagation(); startEditMeeting('${viewId}', ${idx})">수정</button>
+                </div>
+              </div>
+              <div class="meeting-body collapsed" id="meeting-body-${idx}">
+                <div class="meeting-content-pre">${escapeHtmlAttr(rawBodyText)}</div>
+              </div>
+            </div>
+          `;
+          }).join('')
+        : `<div class="schedule-notice">등록된 회의록이 없습니다</div>`;
+
+      detailView.innerHTML = `
+        <header class="doc-header">
+          <div class="brand">${data.brand}</div>
+          <h1>${escapeHtmlAttr((wbsMeta && wbsMeta._customName) ? wbsMeta.name : data.title)}</h1>
+          <div class="header-bottom-bar">
+            <div class="badge-group">${badgesHtml}</div>
+            <button class="btn-header-wbs" onclick="goBackToWbs()">← 통합 WBS 목록</button>
+          </div>
+        </header>
+
+        <div class="doc-body">
+          <section>
+            <h2 class="section-title"><span class="section-num">1</span> 추진 배경 및 현황</h2>
+            <div class="two-col">${sec1Html}</div>
+          </section>
+
+          <section>
+            <h2 class="section-title"><span class="section-num">2</span> 핵심 목표 및 기대효과</h2>
+            <div class="three-col">${sec2Html}</div>
+          </section>
+
+          <section>
+            <h2 class="section-title"><span class="section-num">3</span> 주요 작업 내용</h2>
+            ${visualHtml}
+            <div class="two-col">${sec3CardsHtml}</div>
+            <div class="callout">
+              <div class="callout-title">⚠️ 정책 및 의사결정 필요 사항</div>
+              <ul>${calloutHtml}</ul>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="section-title"><span class="section-num">4</span> 상세 일정 및 액션 아이템</h2>
+            <div class="schedule-notice">📅 <strong>일정 운영 방향:</strong> ${data.scheduleNotice}</div>
+            <div class="milestone-header-bar">
+              <div class="progress-summary">
+                <span>📊 액션 아이템 진척률: ${doneChecks}/${totalChecks} 완료 (${progressPct}%)</span>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" style="width: ${progressPct}%;"></div>
+                </div>
+              </div>
+              <div class="tracker-controls">
+                <button class="btn-tracker ${!filterOnlyUndone ? 'active' : ''}" onclick="setUndoneFilter('${viewId}', false)">전체 보기</button>
+                <button class="btn-tracker ${filterOnlyUndone ? 'active' : ''}" onclick="setUndoneFilter('${viewId}', true)">미완료만 보기</button>
+                <button class="btn-tracker" onclick="exportChecksJson()">💾 진행상태 백업(.json)</button>
+                <button class="btn-tracker" onclick="document.getElementById('importJsonInput').click()">📂 불러오기</button>
+                <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importChecksJson(event, '${viewId}')" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th style="width: 14%;">단계</th>
+                    <th style="width: 5%; text-align:center;">ID</th>
+                    <th style="width: 20%;">작업 타이틀</th>
+                    <th style="width: 35%;">세부 액션 아이템 (체크리스트)</th>
+                    <th style="width: 14%;">담당자</th>
+                    <th style="width: 12%;">목표 일정</th>
+                  </tr>
+                </thead>
+                <tbody>${milestonesHtml || '<tr><td colspan="6" style="text-align:center; padding:20px;">모든 액션 아이템이 완료되었습니다 🎉</td></tr>'}</tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="section-title"><span class="section-num">5</span> 회의록 아카이브</h2>
+            <div class="meeting-list">${meetingLogsHtml}</div>
+          </section>
+        </div>
+      `;
+
+      wbsView.classList.add('hidden');
+      detailView.classList.remove('hidden');
+      if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const WBS_META_STORAGE_KEY = 'digitalzone_wbs_custom_meta_v1';
+
+    function getAllSavedWbsMeta() {
+      try { return JSON.parse(localStorage.getItem(WBS_META_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function getMergedWbsTasks() {
+      const savedMeta = getAllSavedWbsMeta();
+      return wbsTasks.map(t => {
+        const ov = savedMeta[t.id];
+        if (!ov) return t;
+        const merged = { ...t, ...ov };
+        if (ov.name && ov.name !== t.name) merged._customName = true;
+        return merged;
+      });
+    }
+
+    function getQuarterMonthBounds(q) {
+      if (q === '2026 4Q') return [0, 0];
+      if (q === '2027 1Q') return [1, 3];
+      if (q === '2027 2Q') return [4, 6];
+      if (q === '2027 3Q') return [7, 9];
+      if (q === '2027 4Q') return [10, 12];
+      return [0, 12];
+    }
+
+    function getDefaultMonthRangeByQuarterAndScale(q, scale) {
+      const [qMin, qMax] = getQuarterMonthBounds(q);
+      if (q === '2026 4Q') return [0, 0];
+      const span = (scale === '대') ? 3 : (scale === '중' ? 2 : 1);
+      const start = Math.max(qMin, qMax - span + 1);
+      return [start, qMax];
+    }
+
+    function getTaskMonthRange(task) {
+      if (Array.isArray(task.monthRange) && task.monthRange.length === 2) {
+        return task.monthRange;
+      }
+      return getDefaultMonthRangeByQuarterAndScale(task.targetQuarter, task.scale);
+    }
+
+    let ganttSelectState = null; // { taskId, startSlot }
+
+    function handleGanttCellClick(taskId, mIdx) {
+      const task = getMergedWbsTasks().find(t => t.id === taskId);
+      if (!task) return;
+      const [, qMax] = getQuarterMonthBounds(task.targetQuarter);
+      if (mIdx > qMax) return;
+
+      if (!ganttSelectState || ganttSelectState.taskId !== taskId) {
+        ganttSelectState = { taskId, startSlot: mIdx };
+        renderWbsTable();
+        return;
+      }
+      const s = Math.min(ganttSelectState.startSlot, mIdx);
+      const e = Math.min(qMax, Math.max(ganttSelectState.startSlot, mIdx));
+      ganttSelectState = null;
+      saveWbsMetaField(taskId, 'monthRange', [s, e]);
+    }
+
+    function saveWbsMetaField(taskId, field, value) {
+      const allMeta = getAllSavedWbsMeta();
+      if (!allMeta[taskId]) allMeta[taskId] = {};
+      const currentTask = getMergedWbsTasks().find(t => t.id === taskId) || {};
+      const curRange = getTaskMonthRange(currentTask);
+
+      allMeta[taskId][field] = value;
+
+      if (field === 'targetQuarter') {
+        const [, newQMax] = getQuarterMonthBounds(value);
+        const fixedStart = Math.min(curRange[0], newQMax);
+        allMeta[taskId]['monthRange'] = [fixedStart, newQMax];
+        ganttSelectState = null;
+      } else if (field === 'scale') {
+        const nextQ = allMeta[taskId].targetQuarter || currentTask.targetQuarter;
+        const [, qMax] = getQuarterMonthBounds(nextQ);
+        const span = (value === '대') ? 3 : (value === '중' ? 2 : 1);
+        const fixedStart = curRange[0];
+        const nextEnd = Math.min(qMax, fixedStart + span - 1);
+        allMeta[taskId]['monthRange'] = [fixedStart, nextEnd];
+        ganttSelectState = null;
+      }
+
+      localStorage.setItem(WBS_META_STORAGE_KEY, JSON.stringify(allMeta));
+      initSummaryCounts();
+      renderWbsTable();
+      pushAllStateToRemoteDb();
+    }
+
+    function startEditWbsSelect(taskId, field) {
+      const cellIdMap = { trackType: `wbs-track-${taskId}`, targetQuarter: `wbs-quarter-${taskId}`, scale: `wbs-scale-${taskId}` };
+      const cell = document.getElementById(cellIdMap[field]);
+      if (!cell || cell.querySelector('select')) return;
+      const task = getMergedWbsTasks().find(t => t.id === taskId);
+      if (!task) return;
+
+      const optionsMap = {
+        trackType: ['운영개발', '프로젝트'],
+        targetQuarter: ['2026 4Q', '2027 1Q', '2027 2Q', '2027 3Q', '2027 4Q'],
+        scale: ['대', '중', '소']
+      };
+      const curVal = task[field] || '';
+      cell.onclick = null;
+      cell.innerHTML = `<select class="wbs-inline-select" id="wbs-sel-${taskId}-${field}" onchange="commitWbsSelect('${taskId}', '${field}')" onblur="renderWbsTable()" onkeydown="if(event.key==='Escape'){renderWbsTable();}">
+        ${optionsMap[field].map(opt => `<option value="${opt}" ${opt === curVal ? 'selected' : ''}>${opt}</option>`).join('')}
+      </select>`;
+      const sel = document.getElementById(`wbs-sel-${taskId}-${field}`);
+      if (sel) sel.focus();
+    }
+
+    function commitWbsSelect(taskId, field) {
+      const sel = document.getElementById(`wbs-sel-${taskId}-${field}`);
+      if (!sel) return;
+      saveWbsMetaField(taskId, field, sel.value);
+    }
+
+    function startEditWbsText(taskId, field) {
+      const cellId = field === 'name' ? `wbs-name-${taskId}` : `wbs-summary-${taskId}`;
+      const cell = document.getElementById(cellId);
+      if (!cell || cell.querySelector('input')) return;
+      const task = getMergedWbsTasks().find(t => t.id === taskId);
+      if (!task) return;
+      const curVal = task[field] || '';
+      if (field === 'summary') cell.onclick = null;
+      cell.innerHTML = `<input type="text" class="wbs-inline-input" id="wbs-txt-${taskId}-${field}" value="${escapeHtmlAttr(curVal)}" onblur="commitWbsText('${taskId}', '${field}')" onkeydown="handleWbsTextKeydown(event, '${taskId}', '${field}')" />`;
+      const inp = document.getElementById(`wbs-txt-${taskId}-${field}`);
+      if (inp) { inp.focus(); inp.select(); }
+    }
+
+    function handleWbsTextKeydown(event, taskId, field) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitWbsText(taskId, field);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        renderWbsTable();
+      }
+    }
+
+    function commitWbsText(taskId, field) {
+      const inp = document.getElementById(`wbs-txt-${taskId}-${field}`);
+      if (!inp) return;
+      const newVal = inp.value.trim();
+      if (!newVal) {
+        renderWbsTable();
+        return;
+      }
+      saveWbsMetaField(taskId, field, newVal);
+    }
+
+    const STORAGE_KEY = 'digitalzone_wbs_action_checks_v1';
+    const CUSTOM_TASKS_KEY = 'digitalzone_wbs_custom_tasks_v1';
+    const DATES_STORAGE_KEY = 'digitalzone_wbs_custom_dates_v1';
+    const OWNERS_STORAGE_KEY = 'digitalzone_wbs_custom_owners_v1';
+    const MEETINGS_STORAGE_KEY = 'digitalzone_wbs_custom_meetings_v1';
+    const REMOTE_URL_KEY = 'digitalzone_wbs_remote_db_url';
+    // 배포 시 팀 전체에 기본 적용하려면 아래 변수에 Firebase Realtime DB URL을 직접 입력하세요
+    const DEFAULT_REMOTE_DB_URL = '';
+
+    let currentActiveViewId = 'wbs';
+
+    function getRemoteDbUrl() {
+      return localStorage.getItem(REMOTE_URL_KEY) || DEFAULT_REMOTE_DB_URL || '';
+    }
+
+    async function pullFromRemoteDb() {
+      const baseUrl = getRemoteDbUrl();
+      if (!baseUrl) return;
+      try {
+        const res = await fetch(`${baseUrl}/digitalzone_state.json`);
+        if (!res.ok) return;
+        const remoteData = await res.json();
+        if (remoteData && typeof remoteData === 'object') {
+          if (remoteData.checks) localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteData.checks));
+          if (remoteData.customTasks) localStorage.setItem(CUSTOM_TASKS_KEY, JSON.stringify(remoteData.customTasks));
+          if (remoteData.dates) localStorage.setItem(DATES_STORAGE_KEY, JSON.stringify(remoteData.dates));
+          if (remoteData.owners) localStorage.setItem(OWNERS_STORAGE_KEY, JSON.stringify(remoteData.owners));
+          if (remoteData.meetings) localStorage.setItem(MEETINGS_STORAGE_KEY, JSON.stringify(remoteData.meetings));
+          if (remoteData.wbsMeta) { localStorage.setItem(WBS_META_STORAGE_KEY, JSON.stringify(remoteData.wbsMeta)); initSummaryCounts(); renderWbsTable(); }
+        }
+        if (currentActiveViewId !== 'wbs') {
+          showView(currentActiveViewId, true, true);
+        }
+      } catch (e) {}
+    }
+
+    async function pushAllStateToRemoteDb() {
+      const baseUrl = getRemoteDbUrl();
+      if (!baseUrl) return;
+      const payload = {
+        checks: getAllSavedChecks(),
+        customTasks: getAllCustomTasks(),
+        dates: getAllSavedDates(),
+        owners: getAllSavedOwners(),
+        meetings: getAllSavedMeetings(),
+        wbsMeta: getAllSavedWbsMeta()
+      };
+      try {
+        await fetch(`${baseUrl}/digitalzone_state.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    function getAllSavedChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function getAllCustomTasks() {
+      try { return JSON.parse(localStorage.getItem(CUSTOM_TASKS_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function getAllSavedDates() {
+      try { return JSON.parse(localStorage.getItem(DATES_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function getSavedDates(viewId) {
+      return getAllSavedDates()[viewId] || {};
+    }
+
+    function getAllSavedOwners() {
+      try { return JSON.parse(localStorage.getItem(OWNERS_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function getSavedOwners(viewId) {
+      return getAllSavedOwners()[viewId] || {};
+    }
+
+    function getAllSavedMeetings() {
+      try { return JSON.parse(localStorage.getItem(MEETINGS_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function formatMeetingDateDot(dateStr) {
+      const s = String(dateStr || '').trim();
+      if (!s) return '';
+      if (/^\d{4}\.\d{2}\.\d{2}$/.test(s)) return s + '.';
+      return s;
+    }
+
+    function getMergedMeetingsForView(viewId) {
+      const allCustomMeetings = getAllSavedMeetings();
+      if (allCustomMeetings[viewId] && Array.isArray(allCustomMeetings[viewId])) {
+        return allCustomMeetings[viewId];
+      }
+      return (projectsData[viewId] && projectsData[viewId].meetingLogs) ? projectsData[viewId].meetingLogs : [];
+    }
+
+    function saveMeetingsForView(viewId, list) {
+      const all = getAllSavedMeetings();
+      all[viewId] = list;
+      localStorage.setItem(MEETINGS_STORAGE_KEY, JSON.stringify(all));
+      pushAllStateToRemoteDb();
+    }
+
+    function startEditMeeting(viewId, idx) {
+      const card = document.getElementById(`meeting-card-${viewId}-${idx}`);
+      if (!card) return;
+      const list = getMergedMeetingsForView(viewId);
+      const log = list[idx];
+      if (!log) return;
+
+      const rawBodyText = Array.isArray(log.summary) ? log.summary.join('\n') : String(log.summary || '');
+      const formattedDate = formatMeetingDateDot(log.date);
+
+      card.innerHTML = `
+        <div class="meeting-edit-form" onclick="event.stopPropagation()">
+          <div class="meeting-edit-grid" style="grid-template-columns: 2fr 1.5fr 1fr;">
+            <input type="text" class="meeting-input" id="m-edit-title-${idx}" value="${escapeHtmlAttr(log.title)}" placeholder="회의 제목" />
+            <input type="text" class="meeting-input" id="m-edit-part-${idx}" value="${escapeHtmlAttr(log.participants)}" placeholder="참석자" />
+            <input type="text" class="meeting-input" id="m-edit-date-${idx}" value="${escapeHtmlAttr(formattedDate)}" placeholder="yyyy.mm.dd." />
+          </div>
+          <textarea class="meeting-textarea" id="m-edit-sum-${idx}" placeholder="회의 내용을 자유롭게 입력하세요 (줄바꿈 및 들여쓰기 그대로 유지)">${escapeHtmlAttr(rawBodyText)}</textarea>
+          <div class="meeting-edit-actions">
+            <button class="btn-tracker" onclick="cancelEditMeeting('${viewId}')">취소</button>
+            <button class="btn-tracker active" onclick="commitEditMeeting('${viewId}', ${idx})">저장</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function cancelEditMeeting(viewId) {
+      showView(viewId, true, true);
+    }
+
+    function commitEditMeeting(viewId, idx) {
+      const titleEl = document.getElementById(`m-edit-title-${idx}`);
+      const dateEl = document.getElementById(`m-edit-date-${idx}`);
+      const partEl = document.getElementById(`m-edit-part-${idx}`);
+      const sumEl = document.getElementById(`m-edit-sum-${idx}`);
+      if (!titleEl || !dateEl || !partEl || !sumEl) return;
+
+      const list = JSON.parse(JSON.stringify(getMergedMeetingsForView(viewId)));
+      if (!list[idx]) return;
+
+      list[idx].title = titleEl.value.trim() || list[idx].title;
+      list[idx].participants = partEl.value.trim();
+      list[idx].date = formatMeetingDateDot(dateEl.value.trim());
+      list[idx].summary = sumEl.value;
+
+      saveMeetingsForView(viewId, list);
+      showView(viewId, true, true);
+
+      const body = document.getElementById(`meeting-body-${idx}`);
+      const icon = document.getElementById(`meeting-icon-${idx}`);
+      if (body) body.classList.remove('collapsed');
+      if (icon) icon.textContent = '−';
+    }
+
+    function renderOwnerDisplay(viewId, mIdx, ownerVal) {
+      const cleanVal = (ownerVal || '').trim();
+      return `
+        <div class="owner-editable" onclick="startEditOwner('${viewId}', ${mIdx})" title="클릭하여 담당자 수정">
+          ${cleanVal ? escapeHtmlAttr(cleanVal) : '&nbsp;'}
+        </div>
+      `;
+    }
+
+    function startEditOwner(viewId, mIdx) {
+      const cell = document.getElementById(`owner-cell-${viewId}-${mIdx}`);
+      if (!cell) return;
+      const savedOwners = getSavedOwners(viewId);
+      const defaultOwner = (projectsData[viewId] && projectsData[viewId].milestones[mIdx])
+        ? (projectsData[viewId].milestones[mIdx].owner || projectsData[viewId].milestones[mIdx].note || '')
+        : '';
+      const currentVal = savedOwners.hasOwnProperty(mIdx) ? savedOwners[mIdx] : defaultOwner;
+
+      cell.innerHTML = `
+        <input
+          type="text"
+          id="owner-input-${viewId}-${mIdx}"
+          class="owner-input-inline"
+          value="${escapeHtmlAttr(currentVal)}"
+          placeholder="담당자 입력"
+          onblur="commitEditOwner('${viewId}', ${mIdx})"
+          onkeydown="handleOwnerKeydown(event, '${viewId}', ${mIdx})"
+        />
+      `;
+      const input = document.getElementById(`owner-input-${viewId}-${mIdx}`);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    function handleOwnerKeydown(event, viewId, mIdx) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitEditOwner(viewId, mIdx);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        const savedOwners = getSavedOwners(viewId);
+        const defaultOwner = (projectsData[viewId] && projectsData[viewId].milestones[mIdx])
+          ? (projectsData[viewId].milestones[mIdx].owner || projectsData[viewId].milestones[mIdx].note || '')
+          : '';
+        const prevVal = savedOwners.hasOwnProperty(mIdx) ? savedOwners[mIdx] : defaultOwner;
+        const cell = document.getElementById(`owner-cell-${viewId}-${mIdx}`);
+        if (cell) cell.innerHTML = renderOwnerDisplay(viewId, mIdx, prevVal);
+      }
+    }
+
+    function commitEditOwner(viewId, mIdx) {
+      const input = document.getElementById(`owner-input-${viewId}-${mIdx}`);
+      if (!input) return;
+      const newVal = input.value.trim();
+
+      const allOwners = getAllSavedOwners();
+      if (!allOwners[viewId]) allOwners[viewId] = {};
+      allOwners[viewId][mIdx] = newVal;
+      localStorage.setItem(OWNERS_STORAGE_KEY, JSON.stringify(allOwners));
+
+      const cell = document.getElementById(`owner-cell-${viewId}-${mIdx}`);
+      if (cell) cell.innerHTML = renderOwnerDisplay(viewId, mIdx, newVal);
+
+      pushAllStateToRemoteDb();
+    }
+
+    function getMergedTasksForRow(viewId, mIdx) {
+      const allCustom = getAllCustomTasks();
+      if (allCustom[viewId] && Array.isArray(allCustom[viewId][mIdx])) {
+        return allCustom[viewId][mIdx].map(t => ({
+          text: t.text,
+          done: !!t.done,
+          owner: t.owner || '',
+          assignee: t.assignee || '',
+          date: t.date || ''
+        }));
+      }
+      const m = projectsData[viewId].milestones[mIdx];
+      const savedChecks = getAllSavedChecks()[viewId] || {};
+      const baseTasks = m.tasks ? m.tasks : [{ text: m.desc || '', done: false }];
+      return baseTasks.map((t, tIdx) => {
+        const key = `${mIdx}-${tIdx}`;
+        const isDone = savedChecks.hasOwnProperty(key) ? savedChecks[key] : !!t.done;
+        return { text: t.text, done: isDone, owner: t.owner || '', assignee: t.assignee || '', date: t.date || '' };
+      });
+    }
+
+    function saveCustomTasksForRow(viewId, mIdx, tasksList) {
+      const allCustom = getAllCustomTasks();
+      if (!allCustom[viewId]) allCustom[viewId] = {};
+      allCustom[viewId][mIdx] = tasksList;
+      localStorage.setItem(CUSTOM_TASKS_KEY, JSON.stringify(allCustom));
+      pushAllStateToRemoteDb();
+    }
+
+    function toggleActionCheck(viewId, mIdx, tIdx) {
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (!tasks[tIdx]) return;
+      tasks[tIdx].done = !tasks[tIdx].done;
+      saveCustomTasksForRow(viewId, mIdx, tasks);
+      showView(viewId, true, true);
+    }
+
+    function editCheckOwner(viewId, mIdx, tIdx) {
+      const rowEl = document.getElementById(`chk-row-${viewId}-${mIdx}-${tIdx}`);
+      if (!rowEl) return;
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (!tasks[tIdx]) return;
+      const currentAssignee = tasks[tIdx].assignee || '';
+      const textSpan = rowEl.querySelector('.checklist-text');
+      if (!textSpan) return;
+      textSpan.onclick = null;
+      textSpan.innerHTML = `${escapeHtmlAttr(tasks[tIdx].text)} <input type="text" class="inline-compact-input" style="width:110px; margin-left:4px;" id="assignee-inline-${viewId}-${mIdx}-${tIdx}" value="${escapeHtmlAttr(currentAssignee)}" placeholder="세부 담당자" onblur="commitEditCheckOwner('${viewId}', ${mIdx}, ${tIdx})" onkeydown="handleInlineAssigneeKeydown(event, '${viewId}', ${mIdx}, ${tIdx})" />`;
+      const input = document.getElementById(`assignee-inline-${viewId}-${mIdx}-${tIdx}`);
+      if (input) { input.focus(); input.select(); }
+    }
+
+    function handleInlineAssigneeKeydown(event, viewId, mIdx, tIdx) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitEditCheckOwner(viewId, mIdx, tIdx);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        showView(viewId, true, true);
+      }
+    }
+
+    function commitEditCheckOwner(viewId, mIdx, tIdx) {
+      const input = document.getElementById(`assignee-inline-${viewId}-${mIdx}-${tIdx}`);
+      if (!input) return;
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (!tasks[tIdx]) return;
+      tasks[tIdx].assignee = input.value.trim().replace(/^@/, '');
+      saveCustomTasksForRow(viewId, mIdx, tasks);
+      showView(viewId, true, true);
+    }
+
+    function startEditRowTaskTeam(viewId, mIdx, tIdx) {
+      const cell = document.getElementById(`task-owner-cell-${viewId}-${mIdx}-${tIdx}`);
+      if (!cell || cell.querySelector('input')) return;
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (!tasks[tIdx]) return;
+      const m = projectsData[viewId].milestones[mIdx];
+      const currentTeam = tasks[tIdx].owner || (m ? m.owner : '') || '';
+      cell.onclick = null;
+      cell.innerHTML = `<input type="text" class="inline-compact-input" id="task-owner-input-${viewId}-${mIdx}-${tIdx}" value="${escapeHtmlAttr(currentTeam)}" placeholder="담당자" onblur="commitRowTaskTeam('${viewId}', ${mIdx}, ${tIdx})" onkeydown="handleRowTaskTeamKeydown(event, '${viewId}', ${mIdx}, ${tIdx})" />`;
+      const input = document.getElementById(`task-owner-input-${viewId}-${mIdx}-${tIdx}`);
+      if (input) { input.focus(); input.select(); }
+    }
+
+    function handleRowTaskTeamKeydown(event, viewId, mIdx, tIdx) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitRowTaskTeam(viewId, mIdx, tIdx);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        showView(viewId, true, true);
+      }
+    }
+
+    function commitRowTaskTeam(viewId, mIdx, tIdx) {
+      const input = document.getElementById(`task-owner-input-${viewId}-${mIdx}-${tIdx}`);
+      if (!input) return;
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (!tasks[tIdx]) return;
+      tasks[tIdx].owner = input.value.trim();
+      saveCustomTasksForRow(viewId, mIdx, tasks);
+      showView(viewId, true, true);
+    }
+
+    function startEditRowTaskDate(viewId, mIdx, tIdx) {
+      const cell = document.getElementById(`task-date-cell-${viewId}-${mIdx}-${tIdx}`);
+      if (!cell || cell.querySelector('input')) return;
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (!tasks[tIdx]) return;
+      const m = projectsData[viewId].milestones[mIdx];
+      const currentVal = tasks[tIdx].date || (m ? m.date : '') || '';
+      const formattedInit = formatDigitsToTemplate(currentVal) || currentVal;
+      cell.onclick = null;
+      cell.innerHTML = `<input type="text" inputmode="numeric" class="inline-compact-input" style="text-align:center;" id="task-date-input-${viewId}-${mIdx}-${tIdx}" value="${escapeHtmlAttr(formattedInit)}" placeholder="2026121" oninput="onSingleDateInput(this)" onblur="commitRowTaskDate('${viewId}', ${mIdx}, ${tIdx})" onkeydown="handleRowTaskDateKeydown(event, '${viewId}', ${mIdx}, ${tIdx})" />`;
+      const input = document.getElementById(`task-date-input-${viewId}-${mIdx}-${tIdx}`);
+      if (input) { input.focus(); input.select(); }
+    }
+
+    function handleRowTaskDateKeydown(event, viewId, mIdx, tIdx) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitRowTaskDate(viewId, mIdx, tIdx);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        showView(viewId, true, true);
+      }
+    }
+
+    function commitRowTaskDate(viewId, mIdx, tIdx) {
+      const input = document.getElementById(`task-date-input-${viewId}-${mIdx}-${tIdx}`);
+      if (!input) return;
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (!tasks[tIdx]) return;
+      const digits = input.value.replace(/\D/g, '').slice(0, 7);
+      tasks[tIdx].date = digits ? formatDigitsToTemplate(digits) : '';
+      saveCustomTasksForRow(viewId, mIdx, tasks);
+      showView(viewId, true, true);
+    }
+
+    function startEditCheckText(viewId, mIdx, tIdx) {
+      const rowEl = document.getElementById(`chk-row-${viewId}-${mIdx}-${tIdx}`);
+      if (!rowEl) return;
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      const currentText = tasks[tIdx] ? tasks[tIdx].text : '';
+      rowEl.innerHTML = `
+        <input type="text" class="checklist-inline-input" id="chk-input-${viewId}-${mIdx}-${tIdx}"
+          value="${escapeHtmlAttr(currentText)}"
+          onblur="commitEditCheckText('${viewId}', ${mIdx}, ${tIdx})"
+          onkeydown="handleCheckTextKeydown(event, '${viewId}', ${mIdx}, ${tIdx})" />
+      `;
+      const input = document.getElementById(`chk-input-${viewId}-${mIdx}-${tIdx}`);
+      if (input) { input.focus(); input.select(); }
+    }
+
+    function handleCheckTextKeydown(event, viewId, mIdx, tIdx) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitEditCheckText(viewId, mIdx, tIdx);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        showView(viewId, true, true);
+      }
+    }
+
+    function commitEditCheckText(viewId, mIdx, tIdx) {
+      const input = document.getElementById(`chk-input-${viewId}-${mIdx}-${tIdx}`);
+      if (!input) return;
+      const newText = input.value.trim();
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      if (newText === '') {
+        tasks.splice(tIdx, 1);
+      } else if (tasks[tIdx]) {
+        tasks[tIdx].text = newText;
+      }
+      saveCustomTasksForRow(viewId, mIdx, tasks);
+      showView(viewId, true, true);
+    }
+
+    function addActionCheck(viewId, mIdx) {
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      const newIdx = tasks.length;
+      const hasPerTask = tasks.some(t => t.owner || t.date);
+      const m = projectsData[viewId].milestones[mIdx];
+      tasks.push({
+        text: '',
+        done: false,
+        owner: hasPerTask ? (tasks[tasks.length - 1]?.owner || '전략기획팀') : '',
+        assignee: '',
+        date: hasPerTask ? (tasks[tasks.length - 1]?.date || m.date || '') : ''
+      });
+      saveCustomTasksForRow(viewId, mIdx, tasks);
+      showView(viewId, true, true);
+      startEditCheckText(viewId, mIdx, newIdx);
+    }
+
+    function deleteActionCheck(viewId, mIdx, tIdx) {
+      const tasks = getMergedTasksForRow(viewId, mIdx);
+      tasks.splice(tIdx, 1);
+      saveCustomTasksForRow(viewId, mIdx, tasks);
+      showView(viewId, true, true);
+    }
+
+    function parseDateSortKey(dateStr) {
+      const s = String(dateStr || '').trim();
+      if (!s) return 99999999;
+      // Match YYYY.MM. NW or YYYY.MM.NW or YYYY.MM or YYYY.MM ~ MM or YYYY NQ
+      const mFull = s.match(/(\d{4})\.(\d{1,2})\.\s*(\d)W/i);
+      if (mFull) {
+        return parseInt(mFull[1], 10) * 10000 + parseInt(mFull[2], 10) * 100 + parseInt(mFull[3], 10);
+      }
+      const mYm = s.match(/(\d{4})\.(\d{1,2})/);
+      if (mYm) {
+        return parseInt(mYm[1], 10) * 10000 + parseInt(mYm[2], 10) * 100 + 9;
+      }
+      const mQ = s.match(/(\d{4})\s*([1-4])Q/i);
+      if (mQ) {
+        return parseInt(mQ[1], 10) * 10000 + (parseInt(mQ[2], 10) * 3) * 100 + 9;
+      }
+      if (s.includes('상반기')) return 20270609;
+      if (s.includes('하반기 말')) return 20271209;
+      if (s.includes('하반기')) return 20271205;
+      const digits = s.replace(/\D/g, '');
+      if (digits.length >= 7) return parseInt(digits.slice(0, 7), 10);
+      if (digits.length === 6) return parseInt(digits, 10) * 10 + 9;
+      return 99999999;
+    }
+
+    function getMilestoneEffectiveDate(viewId, m, mIdx, tasks, savedDates) {
+      if (savedDates && savedDates.hasOwnProperty(mIdx) && savedDates[mIdx]) {
+        return savedDates[mIdx];
+      }
+      const taskDates = tasks.map(t => t.date).filter(Boolean);
+      if (taskDates.length > 0) {
+        return [...taskDates].sort((a, b) => parseDateSortKey(a) - parseDateSortKey(b))[0];
+      }
+      return m.date || '';
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatDigitsToTemplate(digits) {
+      const d = String(digits || '').replace(/\D/g, '').slice(0, 7);
+      if (!d) return '';
+      if (d.length <= 4) return d;
+      if (d.length <= 6) return `${d.slice(0, 4)}.${d.slice(4)}`;
+      return `${d.slice(0, 4)}.${d.slice(4, 6)}. ${d.slice(6, 7)}W`;
+    }
+
+    function renderDateDisplay(viewId, mIdx, dateVal) {
+      const cleanVal = (dateVal || '').trim();
+      const isEmpty = cleanVal === '';
+      return `
+        <div class="date-editable ${isEmpty ? 'empty' : ''}" onclick="startEditDate('${viewId}', ${mIdx})">
+          <span>${isEmpty ? '&nbsp;' : escapeHtmlAttr(cleanVal)}</span>
+        </div>
+      `;
+    }
+
+    function startEditDate(viewId, mIdx) {
+      const cell = document.getElementById(`date-cell-${viewId}-${mIdx}`);
+      if (!cell) return;
+      const savedDates = getSavedDates(viewId);
+      const defaultDate = (projectsData[viewId] && projectsData[viewId].milestones[mIdx])
+        ? (projectsData[viewId].milestones[mIdx].date || '')
+        : '';
+      const currentVal = savedDates.hasOwnProperty(mIdx) ? savedDates[mIdx] : defaultDate;
+      const formattedInit = formatDigitsToTemplate(currentVal);
+
+      cell.innerHTML = `
+        <input
+          type="text"
+          inputmode="numeric"
+          id="date-single-${viewId}-${mIdx}"
+          class="date-single-input"
+          value="${escapeHtmlAttr(formattedInit)}"
+          placeholder="2026012"
+          oninput="onSingleDateInput(this)"
+          onblur="commitEditDate('${viewId}', ${mIdx})"
+          onkeydown="handleSingleDateKeydown(event, '${viewId}', ${mIdx})"
+        />
+      `;
+      const input = document.getElementById(`date-single-${viewId}-${mIdx}`);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    function onSingleDateInput(el) {
+      const digits = el.value.replace(/\D/g, '').slice(0, 7);
+      el.value = formatDigitsToTemplate(digits);
+    }
+
+    function handleSingleDateKeydown(event, viewId, mIdx) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitEditDate(viewId, mIdx);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        const savedDates = getSavedDates(viewId);
+        const defaultDate = (projectsData[viewId] && projectsData[viewId].milestones[mIdx])
+          ? (projectsData[viewId].milestones[mIdx].date || '')
+          : '';
+        const prevVal = savedDates.hasOwnProperty(mIdx) ? savedDates[mIdx] : defaultDate;
+        const cell = document.getElementById(`date-cell-${viewId}-${mIdx}`);
+        if (cell) cell.innerHTML = renderDateDisplay(viewId, mIdx, prevVal);
+      }
+    }
+
+    function commitEditDate(viewId, mIdx) {
+      const input = document.getElementById(`date-single-${viewId}-${mIdx}`);
+      if (!input) return;
+      const digits = input.value.replace(/\D/g, '').slice(0, 7);
+      const formatted = formatDigitsToTemplate(digits);
+
+      const allDates = getAllSavedDates();
+      if (!allDates[viewId]) allDates[viewId] = {};
+      allDates[viewId][mIdx] = formatted;
+      localStorage.setItem(DATES_STORAGE_KEY, JSON.stringify(allDates));
+
+      showView(viewId, true, true);
+      pushAllStateToRemoteDb();
+    }
+
+    function setUndoneFilter(viewId, onlyUndone) {
+      window.currentUndoneFilter = onlyUndone;
+      showView(viewId, true, true);
+    }
+
+    function exportChecksJson() {
+      const payload = {
+        checks: getAllSavedChecks(),
+        customTasks: getAllCustomTasks(),
+        dates: getAllSavedDates(),
+        owners: getAllSavedOwners(),
+        meetings: getAllSavedMeetings(),
+        wbsMeta: getAllSavedWbsMeta()
+      };
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `digitalzone_backup_${yyyy}-${mm}-${dd}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importChecksJson(event, viewId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.checks) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed.checks));
+          if (parsed.customTasks) localStorage.setItem(CUSTOM_TASKS_KEY, JSON.stringify(parsed.customTasks));
+          if (parsed.dates) localStorage.setItem(DATES_STORAGE_KEY, JSON.stringify(parsed.dates));
+          if (parsed.owners) localStorage.setItem(OWNERS_STORAGE_KEY, JSON.stringify(parsed.owners));
+          if (parsed.meetings) localStorage.setItem(MEETINGS_STORAGE_KEY, JSON.stringify(parsed.meetings));
+          if (parsed.wbsMeta) { localStorage.setItem(WBS_META_STORAGE_KEY, JSON.stringify(parsed.wbsMeta)); initSummaryCounts(); renderWbsTable(); }
+          alert('진행 상태 및 일정 데이터를 성공적으로 불러왔습니다');
+          showView(viewId, true, true);
+          pushAllStateToRemoteDb();
+        } catch (err) {
+          alert('유효하지 않은 JSON 파일입니다');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openMockupPreview(fileUrl, viewMode, titleText) {
+      const targetUrl = viewMode === 'inquiry' ? `${fileUrl}?type=rental` : fileUrl;
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeMockupPreview() {
+      const modal = document.getElementById('mockupPreviewModal');
+      const iframe = document.getElementById('mockupPreviewIframe');
+      modal.classList.remove('open');
+      iframe.src = 'about:blank';
+    }
+
+    function toggleMeetingLog(idx) {
+      const body = document.getElementById(`meeting-body-${idx}`);
+      const icon = document.getElementById(`meeting-icon-${idx}`);
+      if (!body) return;
+      const isCollapsed = body.classList.contains('collapsed');
+      if (isCollapsed) {
+        body.classList.remove('collapsed');
+        if (icon) icon.textContent = '−';
+      } else {
+        body.classList.add('collapsed');
+        if (icon) icon.textContent = '+';
+      }
+    }
+
+    initSummaryCounts();
+    renderWbsTable();
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash && projectsData[initialHash]) {
+      window.history.replaceState({ view: initialHash }, '', `#${initialHash}`);
+      showView(initialHash, false, true);
+    } else {
+      window.history.replaceState({ view: 'wbs' }, '', '#wbs');
+    }
+    pullFromRemoteDb();
+  </script>
+</body>
+</html>
